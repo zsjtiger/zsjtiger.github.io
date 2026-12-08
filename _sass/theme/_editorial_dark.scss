@@ -1,0 +1,71 @@
+/* ==========================================================================
+   EDITORIAL THEME - DARK VERSION (Obsidian Ink & Warm Parchment)
+   ========================================================================== */
+
+$primary-color              : #4ecdc4;
+$dark-primary-color         : mix(#000, $primary-color, 30%);
+$darker-primary-color       : mix(#000, $primary-color, 50%);
+$light-primary-color        : mix(#fff, $primary-color, 35%);
+$lighter-primary-color      : mix(#fff, $primary-color, 75%);
+
+$background                 : #111317;
+$background-light           : #181b21;
+$background-lighter         : #1f242c;
+$text                       : #eceae3;
+$text-muted                 : #98a0b0;
+$link                       : #4ecdc4;
+$link-dark                  : #79ded7;
+$link-light                 : #3db3ab;
+$footer                     : #15181e;
+$border                     : #292f3a;
+$border-dark                : #38404f;
+
+/* Notice & semantic status colors */
+$danger-color               : #b83b3b;
+$info-color                 : #0f6e6e;
+$notice-color               : #8c6239;
+$success-color              : #2f7a53;
+$warning-color              : #b86a1f;
+
+/* Structural settings required by template partials */
+$border-radius              : 8px;
+$box-shadow                 : 0 1px 2px rgba(0, 0, 0, 0.25);
+$global-transition          : all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+$masthead-height            : 68px;
+$navicon-width              : 24px;
+$navicon-height             : 2px;
+$sidebar-link-max-width     : 250px;
+$sidebar-screen-min-width   : 1024px;
+
+html[data-theme="dark"] {
+  --global-base-color                 : #{$primary-color};
+  --global-bg-color                   : #{$background};
+  --global-footer-bg-color            : #{$footer};
+  --global-border-color               : #{$border};
+  --global-dark-border-color          : #{$border-dark};
+  --global-code-background-color      : #20252f;
+  --global-code-text-color            : #6ce0d8;
+  --global-fig-caption-color          : #{$text-muted};
+  --global-link-color                 : #{$link};
+  --global-link-color-hover           : #{$link-dark};
+  --global-link-color-visited         : #{$link-light};
+  --global-masthead-link-color        : #{$text};
+  --global-masthead-link-color-hover  : #{$primary-color};
+  --global-text-color                 : #{$text};
+  --global-text-color-light           : #{$text-muted};
+  --global-thead-color                : #{$background-lighter};
+
+  /* Editorial extended tokens */
+  --surface-elevated                  : #181b21;
+  --surface-subtle                    : #1f242c;
+  --masthead-bg                       : rgba(17, 19, 23, 0.86);
+  --accent-warm                       : #e08e6d;
+  --accent-soft                       : rgba(78, 205, 196, 0.12);
+  --accent-warm-soft                  : rgba(224, 142, 109, 0.14);
+  --code-block-bg                     : #0b0d10;
+  --code-block-header                 : #12151b;
+  --code-block-border                 : #232833;
+  --code-block-text                   : #e6eaf2;
+  --shadow-card                       : 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.18);
+  --shadow-card-hover                 : 0 6px 16px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.25);
+}

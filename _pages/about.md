@@ -8,28 +8,114 @@ redirect_from:
   - /about.html
 ---
 
-I'm Tiger XU — founder, engineer, and ML researcher based in Beijing, China.
+{% include base_path %}
 
-As CTO of **CrossNow**, I built a multi-tenant pharmaceutical commercialization SaaS and MaaS platform from the ground up, deployed on AWS EKS. The platform covers HCP profiling, sales force effectiveness (SFE), and LLM agent capabilities for drug commercialization teams.
+<div class="editorial-hero">
+  <p class="editorial-hero__lead">
+    I'm Tiger XU — founder, systems engineer, and machine learning researcher based in Beijing.
+  </p>
+  <p>
+    As Founder &amp; CTO of <strong>CrossNow</strong>, I architected a multi-tenant pharmaceutical commercialization SaaS and MaaS platform from scratch on AWS EKS — spanning HCP profiling, sales force effectiveness (SFE), and production LLM agent workflows. Previously, I spent nearly eight years at <strong>Veeva Systems</strong> as a Principal Software Engineer building cloud CRM systems, following earlier SFE, CRM, and MDM engineering roles at <strong>Servier</strong> and <strong>Pfizer</strong>.
+  </p>
+  <p>
+    At night, I research optimization geometry in LLM parameter-efficient fine-tuning and certified robustness of Graph Transformers, and I'm an M.Eng. (MEM) candidate at the <strong>School of Management and Economics, Beijing Institute of Technology</strong>.
+  </p>
+  <div class="role-strip">
+    <span class="role-item">Founder &amp; CTO · CrossNow</span>
+    <span class="role-item">ex-Principal Engineer · Veeva Systems</span>
+    <span class="role-item">MEM Candidate · BIT</span>
+  </div>
+</div>
 
-My research focuses on LLM fine-tuning theory and graph learning robustness. I'm currently working on three papers targeting NeurIPS 2026 and ICLR 2027.
+<h2>Research &amp; Engineering Focus</h2>
 
-I'm also a Master of Engineering Management (MEM) candidate at the **School of Management and Economics, Beijing Institute of Technology**.
+<div class="focus-grid">
+  <div class="focus-card">
+    <div class="focus-card__kicker">ML Theory</div>
+    <h3 class="focus-card__title">Fine-Tuning &amp; LoRA Geometry</h3>
+    <p class="focus-card__desc">Invariant subspace dynamics, support–gain decompositions in pretrained MLPs, and cross-block write-coupling constraints across transformer residual streams.</p>
+  </div>
+  <div class="focus-card">
+    <div class="focus-card__kicker">Robustness</div>
+    <h3 class="focus-card__title">Graph Learning &amp; Certification</h3>
+    <p class="focus-card__desc">Sensitivity of Graph Transformer global attention under discrete structural edits, using attention-mask randomized smoothing for certified guarantees.</p>
+  </div>
+  <div class="focus-card">
+    <div class="focus-card__kicker">Systems</div>
+    <h3 class="focus-card__title">Multi-Tenant SaaS &amp; Agents</h3>
+    <p class="focus-card__desc">Schema-isolated PostgreSQL on AWS EKS, IRSA security boundaries, MCP tool contracts, and typed Pydantic AI agents for commercial pharma workflows.</p>
+  </div>
+  <div class="focus-card">
+    <div class="focus-card__kicker">Life Sciences AI</div>
+    <h3 class="focus-card__title">Drug Discovery &amp; Evaluation</h3>
+    <p class="focus-card__desc">Molecular representation learning, activity-cliff evaluation discipline, data flywheels, and translational bottlenecks from hit finding to Phase II/III trials.</p>
+  </div>
+</div>
 
-Before CrossNow, I spent nearly 8 years at **Veeva Systems** as a Principal Software Engineer, designing and building CRM SaaS on AWS and multi-tenant architectures. Earlier I worked at **Servier** and **Pfizer** on SFE, CRM, and MDM systems — giving me deep roots in how pharma commercial operations actually work.
+<h2>Latest Technical Writing</h2>
 
-## Research Interests
+<div class="latest-posts-list">
+  {% for post in site.posts limit:3 %}
+    <div class="latest-post-row">
+      <span class="latest-post-row__date">{{ post.date | date: "%Y-%m-%d" }}</span>
+      <a class="latest-post-row__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
+      <span class="latest-post-row__meta">{% if post.series %}{{ post.series }}{% endif %}</span>
+    </div>
+  {% endfor %}
+</div>
 
-- **LLM Post-training Alignment** — RLHF, DPO, GRPO, knowledge distillation
-- **Fine-tuning Theory** — LoRA geometry, invariant subspace dynamics
-- **Graph Learning** — robustness of Graph Transformers, randomized smoothing
-- **Agent Memory Systems** — long-context, retrieval-augmented architectures
-- **Pharma & Life-sciences AI** — drug discovery, personalized medicine
+<p><a href="{{ base_path }}/blog/">Browse all blog posts &rarr;</a></p>
 
-## News
+<h2>Selected Work &amp; Manuscripts</h2>
 
-- **Sep 2026** — Submitted *Invariant Subspace Dynamics* to ICLR 2027
-- **Sep 2026** — Submitted *GTCert* to ICLR 2027
-- **Jun 2026** — Submitted *ActAlign-LoRA* to NeurIPS 2026
-- **Sep 2024** — Started MEM program at Beijing Institute of Technology
-- **Nov 2023** — Founded CrossNow as Founder & CTO
+<div class="featured-card">
+  <div class="featured-card__eyebrow">Open-Source Technical Monograph · Nov 2026</div>
+  <h3 class="featured-card__title">分子与算法：AI 药物研发全景（2026） / Molecules &amp; Algorithms</h3>
+  <p>
+    A structured Quarto technical book examining AI-driven drug discovery across industry economics, molecular algorithms, proprietary data flywheels, platform engineering, scientific bottlenecks, and global regulatory frameworks.
+  </p>
+  <div class="featured-card__stats">31 chapters · 7 parts · 3 appendices · 110 custom vector diagrams · 269 references</div>
+  <div class="featured-card__links">
+    <a href="https://zsjtiger.github.io/Molecules-and-Algorithms/">Read Online</a>
+    <a href="https://github.com/zsjtiger/Molecules-and-Algorithms">GitHub Repository</a>
+    <a href="{{ base_path }}/posts/2026/11/molecules-and-algorithms-notes/">Read Companion Essay</a>
+  </div>
+</div>
+
+<ul>
+  {% for post in site.publications reversed %}
+    <li>
+      <a href="{{ base_path }}{{ post.url }}"><strong>{{ post.title }}</strong></a>
+      {% if post.venue %} — <em>{{ post.venue }}</em>{% endif %}{% if post.status %} ({{ post.status }}){% endif %}
+    </li>
+  {% endfor %}
+</ul>
+
+<h2>News &amp; Milestones</h2>
+
+<div class="news-timeline">
+  <div class="news-item">
+    <span class="news-item__date">Nov 2026</span>
+    <span class="news-item__text">Released open-source Quarto monograph <a href="https://github.com/zsjtiger/Molecules-and-Algorithms"><em>Molecules &amp; Algorithms (2026)</em></a></span>
+  </div>
+  <div class="news-item">
+    <span class="news-item__date">Sep 2026</span>
+    <span class="news-item__text">Submitted <a href="{{ base_path }}/publication/2026-invariant-subspace"><em>Invariant Subspace &amp; Support–Gain Decomposition</em></a> and <a href="{{ base_path }}/publication/2026-gtcert"><em>GTCert</em></a> to ICLR 2027</span>
+  </div>
+  <div class="news-item">
+    <span class="news-item__date">Jun 2026</span>
+    <span class="news-item__text">Submitted <a href="{{ base_path }}/publication/2026-actalign-lora"><em>ActAlign-LoRA</em></a> to NeurIPS 2026</span>
+  </div>
+  <div class="news-item">
+    <span class="news-item__date">Jan 2026</span>
+    <span class="news-item__text">Delivered seminar talk on <a href="{{ base_path }}/talks/2026-bit-seminar">multi-tenant pharma SaaS architecture</a> at Beijing Institute of Technology</span>
+  </div>
+  <div class="news-item">
+    <span class="news-item__date">Sep 2024</span>
+    <span class="news-item__text">Started MEM program at School of Management and Economics, Beijing Institute of Technology</span>
+  </div>
+  <div class="news-item">
+    <span class="news-item__date">Nov 2023</span>
+    <span class="news-item__text">Founded CrossNow as Founder &amp; CTO</span>
+  </div>
+</div>
