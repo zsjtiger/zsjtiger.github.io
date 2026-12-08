@@ -3,12 +3,14 @@ layout: default
 ---
 
 {% include base_path %}
+{% assign current_lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[current_lang] | default: site.data.i18n.en %}
 
 {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
   {% include page__hero.html %}
 {% endif %}
 
-{% if page.url != "/" and site.breadcrumbs %}
+{% if page.url != "/" and page.url != "/zh/" and site.breadcrumbs %}
   {% unless paginator %}
     {% include breadcrumbs.html %}
   {% endunless %}
@@ -44,7 +46,9 @@ layout: default
                 <span class="post-eyebrow__sep" aria-hidden="true">&middot;</span>
               {% endif %}
               {% if page.date %}
-                <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+                <time datetime="{{ page.date | date_to_xmlschema }}">
+                  {% if current_lang == 'zh' %}{{ page.date | date: "%Y年%m月%d日" }}{% else %}{{ page.date | date: "%B %d, %Y" }}{% endif %}
+                </time>
               {% endif %}
               {% if page.read_time %}
                 <span class="post-eyebrow__sep" aria-hidden="true">&middot;</span>
@@ -70,11 +74,11 @@ layout: default
               <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
             {% endif %}
             {% if page.modified %}
-              <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
+              <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ t.date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{% if current_lang == 'zh' %}{{ page.modified | date: "%Y年%m月%d日" }}{% else %}{{ page.modified | date: "%B %d, %Y" }}{% endif %}</time></p>
             {% elsif page.venue and page.date %}
               <p class="pub-venue-line"><i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}</p>
             {% elsif page.date %}
-              <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+              <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ t.date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{% if current_lang == 'zh' %}{{ page.date | date: "%Y年%m月%d日" }}{% else %}{{ page.date | date: "%B %d, %Y" }}{% endif %}</time></p>
             {% endif %}
           {% endif %}
         </header>
@@ -90,7 +94,7 @@ layout: default
         {% if page.citation or has_paper or has_slides or has_bibtex %}
           <div class="pub-citation-box">
             {% if page.citation %}
-              <p class="pub-citation-box__text"><strong>Citation:</strong> {{ page.citation }}</p>
+              <p class="pub-citation-box__text"><strong>{{ t.citation_label | default: "Citation:" }}</strong> {{ page.citation }}</p>
             {% endif %}
             {% if has_paper or has_slides or has_bibtex %}
               {% assign has_paper_or_slides = false %}
@@ -109,8 +113,8 @@ layout: default
         {% if page.bibtex %}
           <div class="pub-bibtex-wrap">
             <div class="pub-bibtex-actions">
-              <button type="button" class="btn-editorial bibtex-toggle" aria-expanded="false">Show BibTeX</button>
-              <button type="button" class="btn-editorial btn-editorial--ghost bibtex-copy" hidden>Copy BibTeX</button>
+              <button type="button" class="btn-editorial bibtex-toggle" aria-expanded="false">{{ t.show_bibtex | default: "Show BibTeX" }}</button>
+              <button type="button" class="btn-editorial btn-editorial--ghost bibtex-copy" hidden>{{ t.copy_bibtex | default: "Copy BibTeX" }}</button>
             </div>
             <pre class="pub-bibtex" hidden><code>{{ page.bibtex | strip | escape }}</code></pre>
           </div>
@@ -136,17 +140,23 @@ layout: default
     {% endif %}
   </article>
 
-  {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    <div class="page__related">
-      {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
+  {% if page.id and page.related %}
+    {% assign same_lang_related = "" | split: "" %}
+    {% for p in site.posts %}
+      {% assign p_lang = p.lang | default: 'en' %}
+      {% if p_lang == current_lang and p.url != page.url %}
+        {% assign same_lang_related = same_lang_related | push: p %}
       {% endif %}
-      <div class="grid__wrapper">
-        {% for post in site.related_posts limit:4 %}
-          {% include archive-single.html type="grid" %}
-        {% endfor %}
+    {% endfor %}
+    {% if same_lang_related.size > 0 %}
+      <div class="page__related">
+        <h4 class="page__related-title">{{ t.related_label | default: "You May Also Enjoy" }}</h4>
+        <div class="grid__wrapper">
+          {% for post in same_lang_related limit:4 %}
+            {% include archive-single.html type="grid" %}
+          {% endfor %}
+        </div>
       </div>
-    </div>
+    {% endif %}
   {% endif %}
 </div>

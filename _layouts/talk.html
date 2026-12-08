@@ -30,10 +30,12 @@ layout: default
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
+        {% assign current_lang = page.lang | default: 'en' %}
+        {% assign t = site.data.i18n[current_lang] | default: site.data.i18n.en %}
         {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ t.talk_date_label | default: "Date:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{% if current_lang == 'zh' %}{{ page.modified | date: "%Y年%m月%d日" }}{% else %}{{ page.modified | date: "%B %d, %Y" }}{% endif %}</time></p>
         {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ t.talk_date_label | default: "Date:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{% if current_lang == 'zh' %}{{ page.date | date: "%Y年%m月%d日" }}{% else %}{{ page.date | date: "%B %d, %Y" }}{% endif %}</time></p>
         {% endif %}
         {% assign talk_kind = page.type | default: page.talk_type %}
         {% if talk_kind or page.venue %}<p class="talk-meta">{{ talk_kind }}{% if page.venue %} &middot; {{ page.venue }}{% endif %}{% if page.location %} &middot; {{ page.location }}{% endif %}</p>{% endif %}

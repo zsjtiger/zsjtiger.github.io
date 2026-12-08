@@ -2,6 +2,8 @@
 layout: archive
 permalink: /tags/
 title: "Posts by Tag"
+lang: en
+translation_url: /zh/tags/
 author_profile: true
 ---
 
@@ -12,26 +14,30 @@ author_profile: true
 <div class="tag-cloud">
   {% for tag in tags_sorted %}
     {% assign tag_name = tag | first %}
-    {% assign tag_posts = tag | last %}
-    <a href="#{{ tag_name | slugify }}" class="filter-chip">#{{ tag_name }} <span>({{ tag_posts.size }})</span></a>
+    {% assign tag_posts = tag | last | where: "lang", "en" %}
+    {% if tag_posts.size > 0 %}
+      <a href="#{{ tag_name | slugify }}" class="filter-chip">#{{ tag_name }} <span>({{ tag_posts.size }})</span></a>
+    {% endif %}
   {% endfor %}
 </div>
 
 <div class="tag-groups">
   {% for tag in tags_sorted %}
     {% assign tag_name = tag | first %}
-    {% assign tag_posts = tag | last %}
-    <section class="tag-group" id="{{ tag_name | slugify }}">
-      <h2 class="archive__subtitle">#{{ tag_name }}</h2>
-      <div class="latest-posts-list">
-        {% for post in tag_posts %}
-          <article class="latest-post-row">
-            <span class="latest-post-row__date">{{ post.date | date: "%Y-%m-%d" }}</span>
-            <a class="latest-post-row__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
-          </article>
-        {% endfor %}
-      </div>
-    </section>
+    {% assign tag_posts = tag | last | where: "lang", "en" %}
+    {% if tag_posts.size > 0 %}
+      <section class="tag-group" id="{{ tag_name | slugify }}">
+        <h2 class="archive__subtitle">#{{ tag_name }}</h2>
+        <div class="latest-posts-list">
+          {% for post in tag_posts %}
+            <article class="latest-post-row">
+              <span class="latest-post-row__date">{{ post.date | date: "%Y-%m-%d" }}</span>
+              <a class="latest-post-row__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
   {% endfor %}
 </div>
 {% else %}

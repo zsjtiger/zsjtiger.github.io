@@ -2,6 +2,8 @@
 layout: archive
 title: "CV"
 permalink: /cv/
+lang: en
+translation_url: /zh/cv/
 author_profile: true
 redirect_from:
   - /resume

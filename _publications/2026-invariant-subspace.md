@@ -2,6 +2,8 @@
 title: "Fine-tuning Dynamics of Pretrained MLPs: An Invariant Subspace and Support-Gain Decomposition"
 collection: publications
 permalink: /publication/2026-invariant-subspace
+lang: en
+translation_url: /zh/publications/
 excerpt: "We characterize the fine-tuning dynamics of pretrained MLPs through an invariant subspace framework and a support-gain decomposition, grounding parameter-efficient adaptation."
 date: 2026-09-01
 venue: "ICLR 2027"

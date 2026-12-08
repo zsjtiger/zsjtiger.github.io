@@ -2,10 +2,13 @@
 layout: archive
 title: "Blog"
 permalink: /blog/
+lang: en
+translation_url: /zh/blog/
 author_profile: true
 ---
 
 {% include base_path %}
+{% assign en_posts = site.posts | where: "lang", "en" %}
 
 <div class="blog-header">
   <p class="blog-header__desc">
@@ -13,7 +16,7 @@ author_profile: true
   </p>
 
   {% assign all_tags_raw = "" %}
-  {% for post in site.posts %}
+  {% for post in en_posts %}
     {% for tag in post.tags %}
       {% assign all_tags_raw = all_tags_raw | append: tag | append: "," %}
     {% endfor %}
@@ -21,18 +24,18 @@ author_profile: true
   {% assign unique_tags = all_tags_raw | split: "," | uniq | sort %}
 
   <div class="blog-filters" role="group" aria-label="Filter posts by tag">
-    <button type="button" class="filter-chip is-active" data-blog-filter="all" aria-pressed="true">All ({{ site.posts.size }})</button>
+    <button type="button" class="filter-chip is-active" data-blog-filter="all" aria-pressed="true">All ({{ en_posts.size }})</button>
     {% for tag in unique_tags %}
       {% if tag != "" %}
         <button type="button" class="filter-chip" data-blog-filter="{{ tag }}" aria-pressed="false">#{{ tag }}</button>
       {% endif %}
     {% endfor %}
   </div>
-  <p id="blog-filter-status" class="blog-count">Showing all {{ site.posts.size }} articles</p>
+  <p id="blog-filter-status" class="blog-count">Showing all {{ en_posts.size }} articles</p>
 </div>
 
 <div class="blog-list">
-  {% for post in site.posts %}
+  {% for post in en_posts %}
     {% assign tag_list_str = post.tags | join: " " %}
     <article class="blog-card" data-tags="{{ tag_list_str }}" itemscope itemtype="http://schema.org/BlogPosting">
       <div class="blog-card__meta">

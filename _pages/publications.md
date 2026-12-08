@@ -2,6 +2,8 @@
 layout: archive
 title: "Publications"
 permalink: /publications/
+lang: en
+translation_url: /zh/publications/
 author_profile: true
 ---
 

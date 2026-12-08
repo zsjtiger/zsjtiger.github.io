@@ -1,6 +1,44 @@
 (function () {
   "use strict";
 
+  var isZh = (document.documentElement.lang || "").toLowerCase().indexOf("zh") === 0;
+  var UI = isZh
+    ? {
+        tocTitle: "目录",
+        copy: "复制",
+        copied: "已复制",
+        showBibtex: "显示 BibTeX",
+        hideBibtex: "收起 BibTeX",
+        copyBibtex: "复制 BibTeX",
+        allArticles: function (n) {
+          return "当前显示全部 " + n + " 篇文章";
+        },
+        filteredArticles: function (n, tag) {
+          return "当前显示 " + n + " 篇含 #" + tag + " 标签的文章";
+        }
+      }
+    : {
+        tocTitle: "On this page",
+        copy: "Copy",
+        copied: "Copied",
+        showBibtex: "Show BibTeX",
+        hideBibtex: "Hide BibTeX",
+        copyBibtex: "Copy BibTeX",
+        allArticles: function (n) {
+          return "Showing all " + n + " articles";
+        },
+        filteredArticles: function (n, tag) {
+          return (
+            "Showing " +
+            n +
+            " article" +
+            (n === 1 ? "" : "s") +
+            " tagged #" +
+            tag
+          );
+        }
+      };
+
   function ready(fn) {
     if (document.readyState !== "loading") {
       fn();
@@ -58,7 +96,7 @@
 
     var label = document.createElement("div");
     label.className = "post-toc__label";
-    label.textContent = "On this page";
+    label.textContent = UI.tocTitle;
 
     var nav = document.createElement("nav");
     nav.className = "post-toc__nav";
@@ -145,18 +183,19 @@
     return map[lower] || raw.toUpperCase();
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
-    }
+  function fallbackCopy(text) {
     return new Promise(function (resolve, reject) {
       try {
         var ta = document.createElement("textarea");
         ta.value = text;
+        ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
+        ta.setSelectionRange(0, text.length);
         document.execCommand("copy");
         document.body.removeChild(ta);
         resolve();
@@ -164,6 +203,15 @@
         reject(err);
       }
     });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopy(text);
+      });
+    }
+    return fallbackCopy(text);
   }
 
   function initCodeToolbars() {
@@ -193,18 +241,20 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "code-toolbar__copy";
-      btn.textContent = "Copy";
+      btn.textContent = UI.copy;
 
       (function (codeContainer, copyBtn) {
         copyBtn.addEventListener("click", function () {
           var codeEl = codeContainer.querySelector("pre code") || codeContainer.querySelector("pre");
-          var text = codeEl ? codeEl.innerText : "";
+          var text = codeEl ? (codeEl.innerText || codeEl.textContent || "") : "";
           copyText(text).then(function () {
-            copyBtn.textContent = "Copied";
+            copyBtn.textContent = UI.copied;
             copyBtn.classList.add("is-copied");
+            copyBtn.setAttribute("data-copied", "true");
             window.setTimeout(function () {
-              copyBtn.textContent = "Copy";
+              copyBtn.textContent = UI.copy;
               copyBtn.classList.remove("is-copied");
+              copyBtn.removeAttribute("data-copied");
             }, 1800);
           });
         });
@@ -245,8 +295,8 @@
       if (statusEl) {
         statusEl.textContent =
           normalized === "all"
-            ? "Showing all " + visible + " articles"
-            : "Showing " + visible + " article" + (visible === 1 ? "" : "s") + " tagged #" + normalized;
+            ? UI.allArticles(visible)
+            : UI.filteredArticles(visible, normalized);
       }
     }
 
@@ -295,7 +345,7 @@
         pre.hidden = !isHidden;
         if (copyBtn) copyBtn.hidden = !isHidden;
         this.setAttribute("aria-expanded", isHidden ? "true" : "false");
-        this.textContent = isHidden ? "Hide BibTeX" : "Show BibTeX";
+        this.textContent = isHidden ? UI.hideBibtex : UI.showBibtex;
       });
     }
 
@@ -307,10 +357,13 @@
         var code = wrap.querySelector(".pub-bibtex code");
         if (!code) return;
         var btn = this;
-        copyText(code.innerText).then(function () {
-          btn.textContent = "Copied";
+        var text = code.innerText || code.textContent || "";
+        copyText(text).then(function () {
+          btn.textContent = UI.copied;
+          btn.setAttribute("data-copied", "true");
           window.setTimeout(function () {
-            btn.textContent = "Copy BibTeX";
+            btn.textContent = UI.copyBibtex;
+            btn.removeAttribute("data-copied");
           }, 1800);
         });
       });

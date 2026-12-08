@@ -1,4 +1,7 @@
 {% include base_path %}
+{% assign current_lang = page.lang | default: 'en' %}
+{% assign item_lang = post.lang | default: current_lang | default: 'en' %}
+{% assign t = site.data.i18n[item_lang] | default: site.data.i18n.en %}
 
 {% if post.header.teaser %}
   {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
@@ -58,13 +61,13 @@
         {% endif %}
       </p>
     {% elsif post.date %}
-      <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+      <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ t.date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{% if item_lang == 'zh' %}{{ post.date | default: "1900-01-01" | date: "%Y年%m月%d日" }}{% else %}{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}{% endif %}</time></p>
     {% endif %}
 
     {% if post.excerpt and site.read_more != 'enabled' %}
       <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>
     {% elsif post.excerpt and site.read_more == 'enabled' %}
-      <div class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }} <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p></div>
+      <div class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }} <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ t.read_article | default: "Read more" }}</a></strong></p></div>
     {% endif %}
 
     {% if post.citation or has_paper or has_slides or has_bibtex %}

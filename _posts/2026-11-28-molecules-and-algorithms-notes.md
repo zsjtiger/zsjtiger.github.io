@@ -2,6 +2,8 @@
 title: "Why AI Accelerates the First Half of Drug Discovery — And Why the Second Half Remains Hard"
 date: 2026-11-28
 permalink: /posts/2026/11/molecules-and-algorithms-notes/
+lang: en
+translation_url: /zh/posts/2026/11/molecules-and-algorithms-notes/
 series: "AI & Life Sciences"
 excerpt: "Notes from writing Molecules & Algorithms (2026): the asymmetry between molecular search and clinical validation, three molecular ML benchmark pitfalls, and why Graph Transformers need certified robustness near activity cliffs."
 tags:

@@ -2,6 +2,8 @@
 title: "ActAlign-LoRA: Cross-Block Write-Coupling as Geometric Constraint for LoRA Subspaces"
 collection: publications
 permalink: /publication/2026-actalign-lora
+lang: en
+translation_url: /zh/publications/
 excerpt: "We formulate cross-block write-coupling as a geometric constraint on LoRA adapter subspaces, enforcing cross-layer representational alignment during fine-tuning."
 date: 2026-06-01
 venue: "NeurIPS 2026"

@@ -2,6 +2,8 @@
 permalink: /
 title: "Tiger XU"
 excerpt: "Founder & CTO · ML Researcher"
+lang: en
+translation_url: /zh/
 author_profile: true
 redirect_from:
   - /about/
@@ -55,7 +57,8 @@ redirect_from:
 <h2>Latest Technical Writing</h2>
 
 <div class="latest-posts-list">
-  {% for post in site.posts limit:3 %}
+  {% assign en_posts = site.posts | where: "lang", "en" %}
+  {% for post in en_posts limit:3 %}
     <div class="latest-post-row">
       <span class="latest-post-row__date">{{ post.date | date: "%Y-%m-%d" }}</span>
       <a class="latest-post-row__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>

@@ -2,6 +2,8 @@
 title: "GTCert: Robustness Analysis for Graph Transformers via Attention-Mask Randomized Smoothing"
 collection: publications
 permalink: /publication/2026-gtcert
+lang: en
+translation_url: /zh/publications/
 excerpt: "We introduce GTCert, a certified robustness framework for Graph Transformers built on attention-mask randomized smoothing against discrete structural perturbations."
 date: 2026-09-01
 venue: "ICLR 2027"

@@ -2,6 +2,8 @@
 title: "The Geometry of LoRA: Invariant Subspaces, Support–Gain Dynamics, and Cross-Block Write-Coupling"
 date: 2026-10-18
 permalink: /posts/2026/10/lora-subspace-geometry/
+lang: en
+translation_url: /zh/posts/2026/10/lora-subspace-geometry/
 series: "ML Theory"
 excerpt: "Why low-rank adaptation works better than naive parameter counting predicts: factorized gradient flow invariants, support–gain decomposition in pretrained MLPs, and cross-block write-coupling across transformer residual streams."
 tags:

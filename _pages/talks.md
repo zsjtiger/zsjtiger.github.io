@@ -2,6 +2,8 @@
 layout: archive
 title: "Talks"
 permalink: /talks/
+lang: en
+translation_url: /zh/talks/
 author_profile: true
 ---
 

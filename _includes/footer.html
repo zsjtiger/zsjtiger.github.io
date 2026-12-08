@@ -1,9 +1,12 @@
 {% include base_path %}
+{% assign current_lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[current_lang] | default: site.data.i18n.en %}
 
 <div class="page__footer-inner">
   <div class="page__footer-copyright">
-    &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }} &middot;
-    Built with <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp;
+    &copy; {{ site.time | date: '%Y' }} {{ t.author_name | default: site.name }} &middot;
+    {% if current_lang == 'zh' %}基于{% else %}Built with{% endif %}
+    <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp;
     <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>
   </div>
   <div class="page__footer-links">
@@ -13,6 +16,6 @@
     {% if site.atom_feed.hide != true %}
       <a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}"><i class="fa fa-fw fa-rss" aria-hidden="true"></i> RSS</a>
     {% endif %}
-    <a href="{{ base_path }}/sitemap.xml">Sitemap</a>
+    <a href="{{ base_path }}/sitemap.xml">{{ t.sitemap_label | default: "Sitemap" }}</a>
   </div>
 </div>

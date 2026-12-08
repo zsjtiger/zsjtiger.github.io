@@ -1,17 +1,25 @@
-{% if post.read_time %}
-  {% assign words = post.content | strip_html | number_of_words %}
-{% elsif page.read_time %}
-  {% assign words = page.content | strip_html | number_of_words %}
-{% endif %}
+{% assign rt_item = post | default: page %}
+{% assign rt_lang = rt_item.lang | default: page.lang | default: 'en' %}
 
-{% if site.words_per_minute %}
-  {% if words < 180 %}
-	  {{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% elsif words < 360 %}
-	  1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% else %}
-	  {{ words | divided_by:site.words_per_minute }} {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% endif %}
+{% if rt_lang == 'zh' %}
+  {% assign chars = rt_item.content | strip_html | strip_newlines | remove: ' ' | size %}
+  {% assign mins = chars | divided_by: 450 %}
+  {% if mins < 1 %}
+    少于 1 分钟阅读
+  {% else %}
+    约 {{ mins }} 分钟阅读
+  {% endif %}
 {% else %}
-  {{ site.data.ui-text[site.locale].undefined_wpm | "Undefined parameter words_per_minute at _config.yml" }}
+  {% assign words = rt_item.content | strip_html | number_of_words %}
+  {% if site.words_per_minute %}
+    {% if words < 180 %}
+      {{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
+    {% elsif words < 360 %}
+      1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
+    {% else %}
+      {{ words | divided_by: site.words_per_minute }} {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
+    {% endif %}
+  {% else %}
+    1 minute read
+  {% endif %}
 {% endif %}
