@@ -94,19 +94,46 @@
   "skills": [
     {
       "name": "ML & Training",
-      "keywords": ["PyTorch", "torchtitan (HSDP)", "vLLM", "SGLang", "llama-server", "AWQ", "GPTQ"]
+      "keywords": [
+        "PyTorch",
+        "torchtitan (HSDP)",
+        "vLLM",
+        "SGLang",
+        "llama-server",
+        "AWQ",
+        "GPTQ"
+      ]
     },
     {
       "name": "Languages",
-      "keywords": ["Python", "SQL", "TypeScript", "JavaScript", "C++", "Rust"]
+      "keywords": [
+        "Python",
+        "SQL",
+        "TypeScript",
+        "JavaScript",
+        "C++",
+        "Rust"
+      ]
     },
     {
       "name": "Infrastructure & Agents",
-      "keywords": ["AWS EKS", "Route53", "IAM/IRSA", "Kubernetes", "CUDA", "MCP", "Pydantic AI"]
+      "keywords": [
+        "AWS EKS",
+        "Route53",
+        "IAM/IRSA",
+        "Kubernetes",
+        "CUDA",
+        "MCP",
+        "Pydantic AI"
+      ]
     },
     {
       "name": "Frontend",
-      "keywords": ["React", "TypeScript", "JavaScript"]
+      "keywords": [
+        "React",
+        "TypeScript",
+        "JavaScript"
+      ]
     }
   ],
   "languages": [],
@@ -153,6 +180,20 @@
   ],
   "teaching": [],
   "portfolio": [
+    {
+      "name": "CrossNow Platform",
+      "category": "Pharma Business Platform (SmartBuilder / Agentic AI / MCP)",
+      "date": "2025-12",
+      "url": "https://zsjtiger.github.io/cross/crossnow/",
+      "description": "Low-code business platform with SmartBuilder configuration, ontology-based three-layer permissions, shared PC/tablet/mobile data, and Agentic AI combining ontology calls with MCP tools."
+    },
+    {
+      "name": "Governed Ask-Data (Janus)",
+      "category": "Governed NL Data Querying (Rust)",
+      "date": "2025-12",
+      "url": "https://zsjtiger.github.io/cross/governed-ask-data/",
+      "description": "Semantic-layer ask-data with server-side RLAC/CLAC enforcement, 20 native data-source connectors with zero migration, and full lineage and audit trails."
+    },
     {
       "name": "BaiZe Harness",
       "category": "Open-Source Agent Runtime (Rust / Python / TypeScript)",

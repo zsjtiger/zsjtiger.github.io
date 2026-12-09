@@ -73,6 +73,74 @@ redirect_from:
 
 <div class="project-grid">
   <div class="project-card">
+    <div class="project-card__eyebrow">SaaS · SmartBuilder · Agentic AI · MCP</div>
+    <h3 class="project-card__title"><a href="https://zsjtiger.github.io/cross/crossnow/">CrossNow Platform</a></h3>
+    <div class="project-card__diagram">
+      <svg viewBox="0 0 340 132" width="340" height="132" role="img" aria-label="CrossNow four-layer platform architecture">
+        <rect x="8" y="6" width="102" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="59" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="var(--global-text-color)">PC</text>
+        <rect x="119" y="6" width="102" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="170" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="var(--global-text-color)">Tablet</text>
+        <rect x="230" y="6" width="102" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="281" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="var(--global-text-color)">Mobile</text>
+        <rect x="8" y="36" width="200" height="22" rx="5" fill="var(--accent-soft)" stroke="var(--global-base-color)" />
+        <text x="108" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="400" fill="var(--global-text-color)">Form · List · Kanban · Calendar</text>
+        <rect x="216" y="36" width="116" height="22" rx="5" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" />
+        <text x="274" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--accent-warm)">Biz Buttons</text>
+        <rect x="8" y="66" width="160" height="24" rx="5" fill="var(--accent-soft)" stroke="var(--global-base-color)" />
+        <text x="88" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--global-base-color)">SmartBuilder config</text>
+        <rect x="176" y="66" width="156" height="24" rx="5" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" />
+        <text x="254" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--accent-warm)">Agentic AI: Ontology + MCP</text>
+        <rect x="8" y="98" width="324" height="24" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="170" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--global-text-color)">Ontology · RecordType · Model/Row/Column ACL</text>
+      </svg>
+    </div>
+    <p class="project-card__desc">
+      Pharma-focused low-code business platform: SmartBuilder visual configuration of models, fields, pages and workflows; shared data across PC, tablet and mobile; ontology-driven model/row/column permissions; Agentic AI wired into business buttons, combining ontology calls and MCP tools to produce reviewable structured suggestions.
+    </p>
+    <div class="project-card__meta">Four-layer architecture · Ontology + RecordType · Dual-engine agents (ontology + MCP)</div>
+    <div class="project-card__links">
+      <a href="https://zsjtiger.github.io/cross/crossnow/">Product Page</a>
+    </div>
+  </div>
+  <div class="project-card">
+    <div class="project-card__eyebrow">Ask-Data · Semantic Layer · RLAC/CLAC · Rust</div>
+    <h3 class="project-card__title"><a href="https://zsjtiger.github.io/cross/governed-ask-data/">Governed Ask-Data (Janus)</a></h3>
+    <div class="project-card__diagram">
+      <svg viewBox="0 0 340 132" width="340" height="132" role="img" aria-label="Governed Ask-Data architecture">
+        <rect x="8" y="8" width="76" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="46" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="400" fill="var(--global-text-color)">Coding agents</text>
+        <rect x="8" y="36" width="76" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="46" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="400" fill="var(--global-text-color)">Chat assistants</text>
+        <rect x="8" y="64" width="76" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="46" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="400" fill="var(--global-text-color)">MCP clients</text>
+        <line x1="84" y1="19" x2="104" y2="19" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <line x1="84" y1="47" x2="104" y2="47" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <line x1="84" y1="75" x2="104" y2="75" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <line x1="104" y1="19" x2="104" y2="75" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <line x1="104" y1="47" x2="112" y2="47" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <rect x="112" y="22" width="130" height="50" rx="5" fill="var(--accent-soft)" stroke="var(--global-base-color)" />
+        <text x="177" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--global-base-color)">Janus semantic layer (MDL)</text>
+        <text x="177" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="400" fill="var(--global-text-color-light)">RLAC rows · CLAC cols</text>
+        <text x="177" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="400" fill="var(--global-text-color-light)">token role</text>
+        <line x1="242" y1="47" x2="256" y2="47" stroke="var(--global-base-color)" stroke-width="1.3" />
+        <rect x="256" y="22" width="76" height="50" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="294" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="600" fill="var(--global-text-color)">20 data sources</text>
+        <text x="294" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="400" fill="var(--global-text-color-light)">zero migration</text>
+        <path d="M 177 72 L 177 92" stroke="var(--accent-warm)" stroke-width="1.2" fill="none" />
+        <rect x="40" y="92" width="260" height="24" rx="5" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" />
+        <text x="170" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="var(--accent-warm)">Audit · lineage (incl. denied)</text>
+      </svg>
+    </div>
+    <p class="project-card__desc">
+      Governed natural-language data querying: a reviewable open context layer (ontology/MDL, knowledge, memory), server-side roles with row- and column-level access control enforced at SQL planning time (Rust <code>janus-core</code>), native connectors to 20 data sources with zero data migration, and full lineage and audit trails for allowed and denied calls.
+    </p>
+    <div class="project-card__meta">Same table, different permissions · Works with coding agents, chat assistants and MCP clients</div>
+    <div class="project-card__links">
+      <a href="https://zsjtiger.github.io/cross/governed-ask-data/">Product Page</a>
+    </div>
+  </div>
+  <div class="project-card">
     <div class="project-card__eyebrow">Python · PyTorch · RDT · MoE · MIT</div>
     <h3 class="project-card__title"><a href="https://github.com/LLMBaize/baize">BaiZe（白泽）</a></h3>
     <div class="project-card__diagram">

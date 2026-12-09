@@ -70,6 +70,74 @@ author_profile: true
 
 <div class="project-grid">
   <div class="project-card">
+    <div class="project-card__eyebrow">SaaS · SmartBuilder · Agentic AI · MCP</div>
+    <h3 class="project-card__title"><a href="https://zsjtiger.github.io/cross/crossnow/">CrossNow 平台</a></h3>
+    <div class="project-card__diagram">
+      <svg viewBox="0 0 340 132" width="340" height="132" role="img" aria-label="CrossNow 四层平台架构图">
+        <rect x="8" y="6" width="102" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="59" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="var(--global-text-color)">PC</text>
+        <rect x="119" y="6" width="102" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="170" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="var(--global-text-color)">平板</text>
+        <rect x="230" y="6" width="102" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="281" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="var(--global-text-color)">手机</text>
+        <rect x="8" y="36" width="200" height="22" rx="5" fill="var(--accent-soft)" stroke="var(--global-base-color)" />
+        <text x="108" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="400" fill="var(--global-text-color)">表单 · 列表 · 看板 · 日历</text>
+        <rect x="216" y="36" width="116" height="22" rx="5" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" />
+        <text x="274" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--accent-warm)">业务按钮</text>
+        <rect x="8" y="66" width="160" height="24" rx="5" fill="var(--accent-soft)" stroke="var(--global-base-color)" />
+        <text x="88" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--global-base-color)">SmartBuilder 可视化配置</text>
+        <rect x="176" y="66" width="156" height="24" rx="5" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" />
+        <text x="254" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--accent-warm)">Agentic AI：本体 + MCP</text>
+        <rect x="8" y="98" width="324" height="24" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="170" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--global-text-color)">业务本体 · RecordType · 模型/行/列权限</text>
+      </svg>
+    </div>
+    <p class="project-card__desc">
+      面向药企商业化的低代码业务平台：通过 SmartBuilder 可视化配置业务模型、字段、页面与流程；PC、平板、手机共用同一套业务数据；基于业务本体的模型/行/列三层权限；将 Agentic AI 接入业务按钮，组合业务本体调用与 MCP 工具，生成可核对、可编辑的结构化建议。
+    </p>
+    <div class="project-card__meta">四层平台架构 · 业务本体 + RecordType · 双引擎智能体（本体 + MCP）</div>
+    <div class="project-card__links">
+      <a href="https://zsjtiger.github.io/cross/crossnow/">产品页面</a>
+    </div>
+  </div>
+  <div class="project-card">
+    <div class="project-card__eyebrow">问数 · 语义层 · RLAC/CLAC · Rust</div>
+    <h3 class="project-card__title"><a href="https://zsjtiger.github.io/cross/governed-ask-data/">受控智能问数（Janus）</a></h3>
+    <div class="project-card__diagram">
+      <svg viewBox="0 0 340 132" width="340" height="132" role="img" aria-label="Governed Ask-Data 架构图">
+        <rect x="8" y="8" width="76" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="46" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="400" fill="var(--global-text-color)">编码代理</text>
+        <rect x="8" y="36" width="76" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="46" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="400" fill="var(--global-text-color)">聊天助手</text>
+        <rect x="8" y="64" width="76" height="22" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="46" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="400" fill="var(--global-text-color)">MCP 客户端</text>
+        <line x1="84" y1="19" x2="104" y2="19" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <line x1="84" y1="47" x2="104" y2="47" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <line x1="84" y1="75" x2="104" y2="75" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <line x1="104" y1="19" x2="104" y2="75" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <line x1="104" y1="47" x2="112" y2="47" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <rect x="112" y="22" width="130" height="50" rx="5" fill="var(--accent-soft)" stroke="var(--global-base-color)" />
+        <text x="177" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--global-base-color)">Janus 语义层 (MDL)</text>
+        <text x="177" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="400" fill="var(--global-text-color-light)">RLAC 行 · CLAC 列</text>
+        <text x="177" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="400" fill="var(--global-text-color-light)">令牌角色</text>
+        <line x1="242" y1="47" x2="256" y2="47" stroke="var(--global-base-color)" stroke-width="1.3" />
+        <rect x="256" y="22" width="76" height="50" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="294" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="600" fill="var(--global-text-color)">20 种数据源</text>
+        <text x="294" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="400" fill="var(--global-text-color-light)">零迁移</text>
+        <path d="M 177 72 L 177 92" stroke="var(--accent-warm)" stroke-width="1.2" fill="none" />
+        <rect x="40" y="92" width="260" height="24" rx="5" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" />
+        <text x="170" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="var(--accent-warm)">审计 · 血缘（含拒绝调用）</text>
+      </svg>
+    </div>
+    <p class="project-card__desc">
+      受控的自然语言问数产品：开放上下文层（本体 MDL、知识、记忆）可审阅可版本管理；服务端角色绑定令牌，行级与列级权限在 SQL 规划阶段强制执行（Rust <code>janus-core</code>）；原生直连 20 种数据源、零数据迁移；放行与拒绝的调用均留存血缘与审计记录。
+    </p>
+    <div class="project-card__meta">同一张表，千人千权 · 兼容编码代理、聊天助手与 MCP 客户端</div>
+    <div class="project-card__links">
+      <a href="https://zsjtiger.github.io/cross/governed-ask-data/">产品页面</a>
+    </div>
+  </div>
+  <div class="project-card">
     <div class="project-card__eyebrow">Python · PyTorch · RDT · MoE · MIT</div>
     <h3 class="project-card__title"><a href="https://github.com/LLMBaize/baize">BaiZe（白泽）</a></h3>
     <div class="project-card__diagram">
