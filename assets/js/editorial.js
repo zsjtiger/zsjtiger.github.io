@@ -370,6 +370,37 @@
     }
   }
 
+  function initContactCopy() {
+    var links = document.querySelectorAll(".contact-copy-link[data-copy-text]");
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener("click", function (e) {
+        e.preventDefault();
+        var el = this;
+        var value = el.getAttribute("data-copy-text");
+        if (!value) return;
+        var labelEl = el.querySelector(".contact-copy-label") || el;
+        var original = el.getAttribute("data-original-label");
+        if (!original) {
+          original = labelEl.textContent;
+          el.setAttribute("data-original-label", original);
+        }
+        copyText(value).then(function () {
+          labelEl.textContent = UI.copied + ": " + value;
+          el.classList.add("is-copied");
+          el.setAttribute("data-copied", "true");
+          if (el._copyTimer) {
+            window.clearTimeout(el._copyTimer);
+          }
+          el._copyTimer = window.setTimeout(function () {
+            labelEl.textContent = original;
+            el.classList.remove("is-copied");
+            el.removeAttribute("data-copied");
+          }, 1800);
+        });
+      });
+    }
+  }
+
   function wrapTables() {
     var tables = document.querySelectorAll(".page__content table");
     for (var i = 0; i < tables.length; i++) {
@@ -390,6 +421,7 @@
     initCodeToolbars();
     initBlogFilters();
     initBibtex();
+    initContactCopy();
     wrapTables();
   });
 })();

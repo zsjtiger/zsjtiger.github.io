@@ -10,6 +10,12 @@
     <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>
   </div>
   <div class="page__footer-links">
+    {% if site.author.email %}
+      <a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> {{ site.author.email }}</a>
+    {% endif %}
+    {% if site.author.wechat %}
+      <a href="#wechat" role="button" class="contact-copy-link" data-copy-text="{{ site.author.wechat }}" title="{{ t.copy_hint | default: 'Click to copy' }}"><i class="fab fa-weixin" aria-hidden="true"></i> <span class="contact-copy-label">{{ t.wechat_label | default: "WeChat" }}: {{ site.author.wechat }}</span></a>
+    {% endif %}
     {% if site.author.github %}
       <a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
     {% endif %}

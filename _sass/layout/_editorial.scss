@@ -555,8 +555,9 @@ h3 > code {
 
 .page__footer-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.15rem;
+  gap: 0.55rem 1.15rem;
 
   a {
     color: var(--global-text-color-light);
@@ -567,6 +568,49 @@ h3 > code {
       color: var(--global-base-color);
       text-decoration: underline;
     }
+  }
+}
+
+.contact-copy-link {
+  cursor: pointer;
+
+  &.is-copied {
+    color: var(--global-base-color) !important;
+    font-weight: 600;
+  }
+}
+
+.cv-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  margin: 0.5rem 0 1.75rem;
+}
+
+.cv-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.75rem;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light) !important;
+  background: var(--surface-subtle);
+  border: 1px solid var(--global-border-color);
+  border-radius: 6px;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: var(--global-base-color) !important;
+    border-color: var(--global-base-color);
+    background: var(--surface-elevated);
+    text-decoration: none !important;
+  }
+
+  &.is-copied {
+    border-color: var(--global-base-color);
+    background: var(--accent-soft);
   }
 }
 

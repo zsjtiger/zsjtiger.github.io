@@ -36,7 +36,10 @@
         <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link icon-pad-right" aria-hidden="true"></i>{{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>
       {% endif %}
       {% if author.email %}
-        <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope icon-pad-right" aria-hidden="true"></i>{{ t.email_label | default: "Email" }}</a></li>
+        <li><a href="mailto:{{ author.email }}" title="{{ t.email_label | default: 'Email' }}: {{ author.email }}"><i class="fas fa-fw fa-envelope icon-pad-right" aria-hidden="true"></i>{{ author.email }}</a></li>
+      {% endif %}
+      {% if author.wechat %}
+        <li><a href="#wechat" role="button" class="contact-copy-link" data-copy-text="{{ author.wechat }}" title="{{ t.copy_hint | default: 'Click to copy' }}"><i class="fab fa-fw fa-weixin icon-pad-right" aria-hidden="true"></i><span class="contact-copy-label">{{ t.wechat_label | default: "WeChat" }}: {{ author.wechat }}</span></a></li>
       {% endif %}
 
       <!-- Font Awesome and Academicons icons / Academic websites -->

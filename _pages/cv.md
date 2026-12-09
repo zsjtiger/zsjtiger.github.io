@@ -11,6 +11,12 @@ redirect_from:
 
 {% include base_path %}
 
+<div class="cv-contact-bar">
+  <a class="cv-contact-pill" href="mailto:zsjtiger@gmail.com"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> zsjtiger@gmail.com</a>
+  <a class="cv-contact-pill contact-copy-link" href="#wechat" role="button" data-copy-text="zsjtiger88" title="Click to copy"><i class="fab fa-fw fa-weixin" aria-hidden="true"></i> <span class="contact-copy-label">WeChat: zsjtiger88</span></a>
+  <a class="cv-contact-pill" href="https://github.com/zsjtiger"><i class="fab fa-fw fa-github" aria-hidden="true"></i> github.com/zsjtiger</a>
+</div>
+
 ## Education
 
 <div class="cv-entry">

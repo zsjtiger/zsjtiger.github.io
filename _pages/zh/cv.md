@@ -9,6 +9,12 @@ author_profile: true
 
 {% include base_path %}
 
+<div class="cv-contact-bar">
+  <a class="cv-contact-pill" href="mailto:zsjtiger@gmail.com"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> zsjtiger@gmail.com</a>
+  <a class="cv-contact-pill contact-copy-link" href="#wechat" role="button" data-copy-text="zsjtiger88" title="点击复制"><i class="fab fa-fw fa-weixin" aria-hidden="true"></i> <span class="contact-copy-label">微信：zsjtiger88</span></a>
+  <a class="cv-contact-pill" href="https://github.com/zsjtiger"><i class="fab fa-fw fa-github" aria-hidden="true"></i> github.com/zsjtiger</a>
+</div>
+
 ## 教育背景
 
 <div class="cv-entry">
