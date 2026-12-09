@@ -1038,6 +1038,21 @@ mjx-container[display="true"] {
     }
   }
 
+  &__diagram {
+    margin: 0.35rem 0 0.85rem;
+    padding: 0.55rem 0.6rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--global-border-color);
+    border-radius: 8px;
+    overflow: hidden;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
   &__desc {
     margin: 0 0 0.75rem;
     font-size: 0.9rem;

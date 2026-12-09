@@ -72,6 +72,43 @@ author_profile: true
   <div class="project-card">
     <div class="project-card__eyebrow">Python · PyTorch · RDT · MoE · MIT</div>
     <h3 class="project-card__title"><a href="https://github.com/LLMBaize/baize">BaiZe（白泽）</a></h3>
+    <div class="project-card__diagram">
+      <svg viewBox="0 0 340 132" width="340" height="132" role="img" aria-label="BaiZe（白泽）循环深度 Transformer 框架示意图">
+        <defs>
+          <marker id="pc-bz-zh-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--global-base-color)" />
+          </marker>
+          <marker id="pc-bz-zh-arr-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-warm)" />
+          </marker>
+        </defs>
+        <path d="M 37 38 L 37 18 L 169 18 L 169 27" fill="none" stroke="var(--accent-warm)" stroke-width="1.2" marker-end="url(#pc-bz-zh-arr-w)" />
+        <text x="104" y="13" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8" font-weight="600" fill="var(--accent-warm)">固定输入 e</text>
+
+        <rect x="8" y="38" width="58" height="42" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="37" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="var(--global-text-color)">Prelude</text>
+        <text x="37" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--global-text-color-light)">× P (2)</text>
+
+        <line x1="66" y1="59" x2="82" y2="59" stroke="var(--global-base-color)" stroke-width="1.3" marker-end="url(#pc-bz-zh-arr)" />
+
+        <rect x="84" y="28" width="170" height="64" rx="8" fill="var(--accent-soft)" stroke="var(--global-base-color)" stroke-width="1.3" />
+        <text x="169" y="43" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.5" font-weight="600" fill="var(--global-base-color)">循环块 × T 圈（权重共享）</text>
+        <rect x="92" y="50" width="74" height="18" rx="4" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="129" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--global-text-color)">GQA / MLA</text>
+        <rect x="172" y="50" width="74" height="18" rx="4" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="209" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--global-text-color)">Batched MoE</text>
+        <text x="169" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--global-text-color-light)">LTI (ρ&lt;1) · Depth LoRA · ACT</text>
+
+        <path d="M 214 92 L 214 109 L 124 109 L 124 94" fill="none" stroke="var(--accent-warm)" stroke-width="1.3" marker-end="url(#pc-bz-zh-arr-w)" />
+        <text x="169" y="122" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8" font-weight="600" fill="var(--accent-warm)">隐状态循环 h<tspan font-size="6.2" dy="1.8">t+1</tspan><tspan dy="-1.8"> · ACT 早停</tspan></text>
+
+        <line x1="254" y1="59" x2="270" y2="59" stroke="var(--global-base-color)" stroke-width="1.3" marker-end="url(#pc-bz-zh-arr)" />
+
+        <rect x="272" y="38" width="60" height="42" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="302" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="var(--global-text-color)">Coda ×C</text>
+        <text x="302" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--global-text-color-light)">Logits</text>
+      </svg>
+    </div>
     <p class="project-card__desc">
       极简但架构完整的循环深度语言模型（<code>Prelude &rarr; Recurrent &times; T &rarr; Coda</code>），内建 LTI 稳定注入、深度 LoRA、ACT 早停、GQA/MLA（KV Cache 降约 44%）、批量化 MoE、FSDP2 与 SFT/DPO 全流程。
     </p>
@@ -85,6 +122,43 @@ author_profile: true
   <div class="project-card">
     <div class="project-card__eyebrow">Rust · Python · TypeScript · JSON-RPC</div>
     <h3 class="project-card__title"><a href="https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk">BaiZe Harness</a></h3>
+    <div class="project-card__diagram">
+      <svg viewBox="0 0 340 132" width="340" height="132" role="img" aria-label="BaiZe Harness 分层依赖与多语言 SDK 代码生成框架图">
+        <defs>
+          <marker id="pc-bh-zh-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--global-base-color)" />
+          </marker>
+        </defs>
+        <rect x="8" y="8" width="52" height="24" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="34" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="var(--global-text-color)">cli</text>
+        <rect x="66" y="8" width="128" height="24" rx="5" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" stroke-width="1.1" />
+        <text x="130" y="23" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8" font-weight="600" fill="var(--accent-warm)">harnessing 改进层</text>
+
+        <rect x="8" y="38" width="186" height="24" rx="5" fill="var(--surface-elevated)" stroke="var(--global-base-color)" stroke-width="1.1" />
+        <text x="101" y="53" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8" font-weight="600" fill="var(--global-base-color)">接口层: gateway · sdk</text>
+
+        <rect x="8" y="68" width="186" height="24" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="101" y="83" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8" fill="var(--global-text-color)">核心层: session · loop · 沙箱</text>
+
+        <rect x="8" y="98" width="186" height="24" rx="5" fill="var(--accent-soft)" stroke="var(--global-base-color)" stroke-width="1.2" />
+        <text x="101" y="113" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8" font-weight="600" fill="var(--global-base-color)">protocol（无 IO · serde）</text>
+
+        <path d="M 194 110 L 205 110 L 205 40 L 215 40" fill="none" stroke="var(--global-base-color)" stroke-width="1.3" marker-end="url(#pc-bh-zh-arr)" />
+
+        <rect x="217" y="8" width="115" height="114" rx="7" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+        <text x="274.5" y="22" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="7.8" font-weight="600" fill="var(--global-base-color)">Schema 代码生成</text>
+        <rect x="225" y="29" width="99" height="22" rx="4" fill="var(--accent-soft)" stroke="var(--global-base-color)" />
+        <text x="274.5" y="43" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--global-base-color)">gateway.schema</text>
+
+        <line x1="274.5" y1="51" x2="274.5" y2="61" stroke="var(--global-base-color)" stroke-width="1.2" marker-end="url(#pc-bh-zh-arr)" />
+
+        <rect x="225" y="63" width="99" height="22" rx="4" fill="var(--surface-subtle)" stroke="var(--global-border-color)" />
+        <text x="274.5" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--global-text-color)">Py / TS (stdio)</text>
+
+        <rect x="225" y="91" width="99" height="22" rx="4" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" />
+        <text x="274.5" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--accent-warm)">Web UI (WS)</text>
+      </svg>
+    </div>
     <p class="project-card__desc">
       六层强依赖约束的 Rust 核心 Agent 运行时、stdio/WebSocket 统一网关、由协议自动生成的多语言 SDK（<code>baize-sdk</code>、<code>@baize/sdk</code>、<code>@baize/client</code>）、系统级沙箱隔离及独立的 <code>harnessing</code> 自改进框架。
     </p>

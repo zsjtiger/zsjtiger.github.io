@@ -25,10 +25,98 @@ tags:
 
 传统 Decoder-only Transformer 将参数量与计算深度线性绑死：32 层深度就意味着 32 套互不共享的权重矩阵。**BaiZe** 采用三段式循环深度流水线（`Prelude × P → Recurrent Block × T 圈 → Coda × C`，默认 $P=2,\; T=8,\; C=2$），让同一组权重在循环块内迭代精炼隐状态：
 
-```text
-tokens → [Prelude × P] → [Recurrent Block × T 圈] → [Coda × C] → logits
-                           ↑____________↓
-```
+<figure class="tech-diagram">
+  <svg viewBox="0 0 760 332" width="760" height="332" role="img" aria-label="BaiZe（白泽）循环深度 Transformer 架构图：Prelude、权重共享循环核心块、深度 LoRA、LTI 更新、ACT 早停与 Coda">
+    <defs>
+      <marker id="bz-zh-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--global-base-color)" />
+      </marker>
+      <marker id="bz-zh-arr-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-warm)" />
+      </marker>
+    </defs>
+
+    <!-- Frozen Input Rail e -->
+    <path d="M 72 94 L 72 28 L 196 28 L 196 84" fill="none" stroke="var(--accent-warm)" stroke-width="1.5" marker-end="url(#bz-zh-arr-w)" />
+    <text x="72" y="18" text-anchor="start" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.5" font-weight="600" fill="var(--accent-warm)">固定输入信号 e（每圈重新注入，防止隐状态漂移）</text>
+
+    <!-- Left Input Stage -->
+    <rect x="14" y="94" width="116" height="124" rx="8" fill="var(--surface-subtle)" stroke="var(--global-border-color)" stroke-width="1.4" />
+    <text x="72" y="113" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.5" font-weight="600" fill="var(--global-base-color)">输入前端</text>
+    <rect x="24" y="124" width="96" height="30" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="72" y="143" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9" fill="var(--global-text-color)">Tokens → 嵌入</text>
+    <line x1="72" y1="154" x2="72" y2="169" stroke="var(--global-base-color)" stroke-width="1.4" marker-end="url(#bz-zh-arr)" />
+    <rect x="24" y="171" width="96" height="34" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="72" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="var(--global-text-color)">Prelude × P</text>
+    <text x="72" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--global-text-color-light)">P = 2</text>
+
+    <!-- Initial Arrow -->
+    <line x1="130" y1="156" x2="160" y2="156" stroke="var(--global-base-color)" stroke-width="1.5" marker-end="url(#bz-zh-arr)" />
+    <text x="145" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--global-text-color-light)">h<tspan font-size="6.2" dy="1.8">0</tspan></text>
+
+    <!-- Center Recurrent Block -->
+    <rect x="162" y="54" width="434" height="202" rx="10" fill="var(--surface-subtle)" stroke="var(--global-base-color)" stroke-width="1.5" />
+    <text x="379" y="74" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="10.2" font-weight="600" fill="var(--global-base-color)">循环核心块 × T 圈（默认 T = 8 · 跨圈共享权重）</text>
+
+    <!-- Row 1: Norm + Loop Emb -->
+    <rect x="178" y="86" width="402" height="36" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="379" y="108" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.5" fill="var(--global-text-color)">RMSNorm(h<tspan font-size="7" dy="2">t</tspan><tspan dy="-2"> + e) + 圈数正弦位置编码（D/8 通道）</tspan></text>
+
+    <!-- Arrows Row 1 -> Row 2 -->
+    <line x1="296" y1="122" x2="296" y2="134" stroke="var(--global-base-color)" stroke-width="1.4" marker-end="url(#bz-zh-arr)" />
+    <line x1="504" y1="122" x2="504" y2="134" stroke="var(--accent-warm)" stroke-width="1.4" marker-end="url(#bz-zh-arr-w)" />
+
+    <!-- Row 2 Left: Attention -> MoE -->
+    <rect x="178" y="136" width="236" height="46" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="296" y="155" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.5" font-weight="600" fill="var(--global-text-color)">GQA / MLA 注意力 → 批量化 MoE</text>
+    <text x="296" y="172" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.4" fill="var(--global-text-color-light)">QK-Norm · MLA 降约 44% KV · [E, ...] bmm</text>
+
+    <!-- Row 2 Right: Depth LoRA -->
+    <rect x="428" y="136" width="152" height="46" rx="6" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" stroke-width="1.2" />
+    <text x="504" y="155" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.5" font-weight="600" fill="var(--accent-warm)">深度 LoRA<tspan font-size="7" dy="2">t</tspan><tspan dy="-2"> 调制</tspan></text>
+    <text x="504" y="172" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.4" fill="var(--global-text-color-light)">共享低秩 + 逐圈缩放</text>
+
+    <!-- Arrows Row 2 -> Row 3 -->
+    <line x1="296" y1="182" x2="296" y2="194" stroke="var(--global-base-color)" stroke-width="1.4" marker-end="url(#bz-zh-arr)" />
+    <path d="M 504 182 L 504 189 L 414 189 L 414 194" fill="none" stroke="var(--accent-warm)" stroke-width="1.4" marker-end="url(#bz-zh-arr-w)" />
+
+    <!-- Row 3 Left: LTI Update -->
+    <rect x="178" y="196" width="254" height="46" rx="6" fill="var(--accent-soft)" stroke="var(--global-base-color)" stroke-width="1.3" />
+    <text x="305" y="215" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.8" font-weight="600" fill="var(--global-base-color)">LTI 更新：h<tspan font-size="6.5" dy="2">t+1</tspan><tspan dy="-2"> = A·h</tspan><tspan font-size="6.5" dy="2">t</tspan><tspan dy="-2"> + B·e + Block + LoRA</tspan><tspan font-size="6.5" dy="2">t</tspan></text>
+    <text x="305" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--global-text-color-light)">A = exp(-exp(log d<tspan font-size="6.2" dy="1.8">t</tspan><tspan dy="-1.8"> + log A)), ρ(A) &lt; 1</tspan></text>
+
+    <!-- Arrow LTI -> ACT -->
+    <line x1="432" y1="219" x2="444" y2="219" stroke="var(--accent-warm)" stroke-width="1.4" marker-end="url(#bz-zh-arr-w)" />
+
+    <!-- Row 3 Right: ACT Halting Gate -->
+    <rect x="446" y="196" width="134" height="46" rx="6" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" stroke-width="1.2" />
+    <text x="513" y="215" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.2" font-weight="600" fill="var(--accent-warm)">ACT 早停门控</text>
+    <text x="513" y="232" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.4" fill="var(--global-text-color-light)">偏置 -3 · ponder cost</text>
+
+    <!-- Bottom Recurrent Loop -->
+    <path d="M 513 242 L 513 272 L 206 272 L 206 258" fill="none" stroke="var(--accent-warm)" stroke-width="1.5" marker-end="url(#bz-zh-arr-w)" />
+    <text x="360" y="287" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9" font-weight="600" fill="var(--accent-warm)">未触发早停（t &lt; T）：隐状态 h<tspan font-size="6.8" dy="2">t+1</tspan><tspan dy="-2"> 回传至下一圈</tspan></text>
+
+    <!-- Right Exit Arrow -->
+    <line x1="596" y1="156" x2="624" y2="156" stroke="var(--global-base-color)" stroke-width="1.5" marker-end="url(#bz-zh-arr)" />
+    <text x="610" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--global-text-color-light)">t=T</text>
+
+    <!-- Right Output Stage -->
+    <rect x="626" y="94" width="120" height="124" rx="8" fill="var(--surface-subtle)" stroke="var(--global-border-color)" stroke-width="1.4" />
+    <text x="686" y="113" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.5" font-weight="600" fill="var(--global-base-color)">输出解码</text>
+    <rect x="636" y="124" width="100" height="34" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="686" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="var(--global-text-color)">Coda × C</text>
+    <text x="686" y="151" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--global-text-color-light)">C = 2</text>
+    <line x1="686" y1="158" x2="686" y2="171" stroke="var(--global-base-color)" stroke-width="1.4" marker-end="url(#bz-zh-arr)" />
+    <rect x="636" y="173" width="100" height="30" rx="5" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="686" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="var(--global-text-color)">LM Head → Logits</text>
+
+    <!-- Bottom Engineering Stack Strip -->
+    <rect x="14" y="302" width="732" height="22" rx="5" fill="var(--surface-subtle)" stroke="var(--global-border-color)" />
+    <text x="380" y="317" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.8" fill="var(--global-text-color-light)">全流程基建：Memmap .bin 零拷贝 · AMP / DDP / FSDP2 · SFT + DPO · ARC / MMLU / C-Eval / GSM8K · 39 项测试</text>
+  </svg>
+  <figcaption>图 1：BaiZe（白泽）循环深度 Transformer（RDT）执行结构——每圈重新注入 Prelude 隐状态 <em>e</em>，并结合 LTI 稳态更新、深度 LoRA 调制、批量化 MoE 与 ACT 早停机制。</figcaption>
+</figure>
 
 每一圈循环更新公式为：
 
@@ -133,7 +221,7 @@ $$
 
     <text x="599" y="334" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="10.5" fill="var(--global-text-color-light)">共用同一网关协议 · 杜绝多端逻辑分叉</text>
   </svg>
-  <figcaption>图 1：BaiZe Harness 通过 CI 强约束单向依赖方向，并由单一 JSON Schema 驱动生成 Python、Node.js 与 Web 远程端类型定义。</figcaption>
+  <figcaption>图 2：BaiZe Harness 通过 CI 强约束单向依赖方向，并由单一 JSON Schema 驱动生成 Python、Node.js 与 Web 远程端类型定义。</figcaption>
 </figure>
 
 这套架构中有几条非常值得借鉴的硬性边界设计：
@@ -149,6 +237,96 @@ Agent 自改进系统最容易犯的错误，是把评测基准逻辑耦合进�
 
 1. **只经 SDK 跑 Rollout：** `harnessing` 不依赖 `session` 或 `agent-loop`，它像外部用户一样通过 SDK 驱动完整会话。
 2. **改进方法与评测隔离：** 在 `harnessing` 内部，`recursion`、`selection`、`ledger`、`library`、`prompts` 等改进方法模块均不可依赖 `eval` 模块（ADR-0026）；外部 Python `bench/`（适配 `jobbench`、`lab`、`workbuddy`、`opencode`、`codex` 等）也只能通过 `schema/bench/` 版本化 JSON 消息与 SDK 交互。
+
+<figure class="tech-diagram">
+  <svg viewBox="0 0 760 286" width="760" height="286" role="img" aria-label="BaiZe Harness 独立的 harnessing 改进回路、仅经 SDK 驱动边界与 ADR-0026 评测隔离架构图">
+    <defs>
+      <marker id="hr-zh-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--global-base-color)" />
+      </marker>
+      <marker id="hr-zh-arr-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-warm)" />
+      </marker>
+    </defs>
+
+    <!-- Left Panel: Method Modules -->
+    <rect x="12" y="14" width="314" height="258" rx="10" fill="var(--surface-subtle)" stroke="var(--accent-warm)" stroke-width="1.3" />
+    <text x="169" y="35" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.8" font-weight="600" fill="var(--accent-warm)">interfaces/harnessing（改进方法模块）</text>
+
+    <rect x="26" y="46" width="286" height="40" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="169" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="var(--global-text-color)">surface</text>
+    <text x="169" y="77" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.2" fill="var(--global-text-color-light)">读取 · 校验 · 写入 · diff 追踪可编辑表面</text>
+
+    <line x1="169" y1="86" x2="169" y2="98" stroke="var(--accent-warm)" stroke-width="1.4" marker-end="url(#hr-zh-arr-w)" />
+
+    <rect x="26" y="100" width="286" height="44" rx="6" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" stroke-width="1.2" />
+    <text x="169" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="var(--accent-warm)">recursion: Propose → Probe → Compose</text>
+    <text x="169" y="134" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.2" fill="var(--global-text-color-light)">并行 / 串行迭代 · prompts 提案与反思模板</text>
+
+    <line x1="169" y1="144" x2="169" y2="156" stroke="var(--accent-warm)" stroke-width="1.4" marker-end="url(#hr-zh-arr-w)" />
+
+    <rect x="26" y="158" width="137" height="42" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="94.5" y="175" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="var(--global-text-color)">selection</text>
+    <text x="94.5" y="190" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.2" fill="var(--global-text-color-light)">候选匿名化 · 盲选</text>
+
+    <rect x="175" y="158" width="137" height="42" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="243.5" y="175" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="var(--global-text-color)">ledger</text>
+    <text x="243.5" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--global-text-color-light)">R = 4k · P = 3k</text>
+
+    <rect x="26" y="210" width="286" height="36" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="169" y="225" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="var(--global-text-color)">library</text>
+    <text x="169" y="239" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.2" fill="var(--global-text-color-light)">按领域隔离的经验库</text>
+
+    <text x="169" y="262" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="8.8" fill="var(--global-text-color-light)">严禁依赖 eval、session 或 agent-loop</text>
+
+    <!-- Center Panel: SDK-Only Rollout -->
+    <rect x="350" y="14" width="168" height="258" rx="10" fill="var(--surface-subtle)" stroke="var(--global-base-color)" stroke-width="1.3" />
+    <text x="434" y="35" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.6" font-weight="600" fill="var(--global-base-color)">仅经 SDK 驱动执行</text>
+
+    <rect x="364" y="54" width="140" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--global-base-color)" stroke-width="1.2" />
+    <text x="434" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600" fill="var(--global-base-color)">baize-sdk / Rust sdk</text>
+    <text x="434" y="88" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="8.4" fill="var(--global-text-color-light)">公开 SDK 契约</text>
+
+    <line x1="434" y1="98" x2="434" y2="116" stroke="var(--global-base-color)" stroke-width="1.4" marker-end="url(#hr-zh-arr)" />
+
+    <rect x="364" y="118" width="140" height="48" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="434" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600" fill="var(--global-text-color)">gateway</text>
+    <text x="434" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="var(--global-text-color-light)">stdio · WebSocket</text>
+
+    <line x1="434" y1="166" x2="434" y2="184" stroke="var(--global-base-color)" stroke-width="1.4" marker-end="url(#hr-zh-arr)" />
+
+    <rect x="364" y="186" width="140" height="60" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="434" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="var(--global-text-color)">core/* runtime</text>
+    <text x="434" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--global-text-color-light)">session · agent-loop</text>
+    <text x="434" y="235" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--global-text-color-light)">sandbox · policy · tools</text>
+
+    <!-- Right Panel: Isolated Eval -->
+    <rect x="542" y="14" width="206" height="258" rx="10" fill="var(--surface-subtle)" stroke="var(--global-dark-border-color)" stroke-width="1.3" stroke-dasharray="5 3" />
+    <text x="645" y="35" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="9.6" font-weight="600" fill="var(--global-text-color)">独立评测隔离区 (ADR-0026)</text>
+
+    <rect x="556" y="54" width="178" height="58" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="645" y="71" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600" fill="var(--global-text-color)">harnessing::eval</text>
+    <text x="645" y="86" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="8.6" fill="var(--global-text-color-light)">评审打分与报告</text>
+    <text x="645" y="102" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="8.2" font-weight="600" fill="var(--accent-warm)">失败记 None，不计 0</text>
+
+    <line x1="645" y1="112" x2="645" y2="124" stroke="var(--global-base-color)" stroke-width="1.3" />
+    <rect x="571" y="124" width="148" height="22" rx="4" fill="var(--accent-soft)" stroke="var(--global-base-color)" />
+    <text x="645" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600" fill="var(--global-base-color)">schema/bench/ (JSON)</text>
+    <line x1="645" y1="146" x2="645" y2="158" stroke="var(--global-base-color)" stroke-width="1.3" marker-end="url(#hr-zh-arr)" />
+
+    <rect x="556" y="160" width="178" height="86" rx="6" fill="var(--surface-elevated)" stroke="var(--global-border-color)" />
+    <text x="645" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="var(--global-text-color)">bench/ (Python)</text>
+    <text x="645" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--global-text-color-light)">adapters: jobbench · lab</text>
+    <text x="645" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--global-text-color-light)">workbuddy</text>
+    <text x="645" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--global-text-color-light)">substrates: opencode · codex</text>
+    <text x="645" y="235" text-anchor="middle" font-family="JetBrains Mono, Noto Sans SC, monospace" font-size="7.8" fill="var(--global-text-color-light)">splits/（按领域分层划分）</text>
+
+    <!-- Cross-panel SDK arrows -->
+    <line x1="326" y1="76" x2="362" y2="76" stroke="var(--accent-warm)" stroke-width="1.5" marker-end="url(#hr-zh-arr-w)" />
+    <line x1="542" y1="76" x2="506" y2="76" stroke="var(--global-base-color)" stroke-width="1.5" marker-end="url(#hr-zh-arr)" />
+  </svg>
+  <figcaption>图 3：隔离的 <code>harnessing</code> 演化结构——改进方法仅经公开 SDK 驱动会话执行，并与 <code>eval</code> 模块及外部 <code>bench/</code> 评测体系保持物理与依赖解耦（ADR-0026）。</figcaption>
+</figure>
 
 其内部围绕可编辑表面形成完整的演化闭环：
 - **`surface`：** 负责 Agent 可编辑表面的读取、校验、写入与 diff 追踪；
