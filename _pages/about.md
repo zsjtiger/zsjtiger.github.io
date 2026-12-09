@@ -58,7 +58,7 @@ redirect_from:
 
 <div class="latest-posts-list">
   {% assign en_posts = site.posts | where: "lang", "en" %}
-  {% for post in en_posts limit:3 %}
+  {% for post in en_posts limit:4 %}
     <div class="latest-post-row">
       <span class="latest-post-row__date">{{ post.date | date: "%Y-%m-%d" }}</span>
       <a class="latest-post-row__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
@@ -70,6 +70,34 @@ redirect_from:
 <p><a href="{{ base_path }}/blog/">Browse all blog posts &rarr;</a></p>
 
 <h2>Selected Work &amp; Manuscripts</h2>
+
+<div class="project-grid">
+  <div class="project-card">
+    <div class="project-card__eyebrow">Python · PyTorch · RDT · MoE · MIT</div>
+    <h3 class="project-card__title"><a href="https://github.com/LLMBaize/baize">BaiZe（白泽）</a></h3>
+    <p class="project-card__desc">
+      Minimal yet architecturally complete Recurrent-Depth Transformer (<code>Prelude &rarr; Recurrent &times; T &rarr; Coda</code>) with LTI stable injection, Depth LoRA, ACT early stopping, GQA/MLA (~44% KV cache reduction), batched MoE, FSDP2, SFT, and DPO.
+    </p>
+    <div class="project-card__meta">Single-GPU end-to-end pipeline · 39 unit/DDP tests</div>
+    <div class="project-card__links">
+      <a href="https://github.com/LLMBaize/baize">GitHub</a>
+      <a href="{{ base_path }}/posts/2026/12/baize-and-baize-harness/">Architecture Notes</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card__eyebrow">Rust · Python · TypeScript · JSON-RPC</div>
+    <h3 class="project-card__title"><a href="https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk">BaiZe Harness</a></h3>
+    <p class="project-card__desc">
+      Six-tier layered Rust-core agent runtime, stdio/WebSocket gateway, schema-generated multi-language SDKs (<code>baize-sdk</code>, <code>@baize/sdk</code>, <code>@baize/client</code>), OS sandboxing, and an isolated <code>harnessing</code> improvement loop.
+    </p>
+    <div class="project-card__meta">CI-enforced DAG · Propose–Probe–Compose (R=4k, P=3k)</div>
+    <div class="project-card__links">
+      <a href="https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk">GitHub (phase-one-sdk)</a>
+      <a href="{{ base_path }}/posts/2026/12/baize-and-baize-harness/">Architecture Notes</a>
+    </div>
+  </div>
+</div>
 
 <div class="featured-card">
   <div class="featured-card__eyebrow">Open-Source Technical Monograph · Nov 2026</div>
@@ -98,8 +126,16 @@ redirect_from:
 
 <div class="news-timeline">
   <div class="news-item">
+    <span class="news-item__date">Dec 2026</span>
+    <span class="news-item__text">Designed and open-sourced <a href="https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk"><em>BaiZe Harness</em></a> — layered Rust-core agent runtime, gateway, and schema-first multi-language SDKs</span>
+  </div>
+  <div class="news-item">
     <span class="news-item__date">Nov 2026</span>
     <span class="news-item__text">Released open-source Quarto monograph <a href="https://github.com/zsjtiger/Molecules-and-Algorithms"><em>Molecules &amp; Algorithms (2026)</em></a></span>
+  </div>
+  <div class="news-item">
+    <span class="news-item__date">Oct 2026</span>
+    <span class="news-item__text">Released <a href="https://github.com/LLMBaize/baize"><em>BaiZe v3</em></a> — Recurrent-Depth Transformer with MLA, batched MoE, ACT, and FSDP2/DPO</span>
   </div>
   <div class="news-item">
     <span class="news-item__date">Sep 2026</span>

@@ -55,7 +55,7 @@ author_profile: true
 
 <div class="latest-posts-list">
   {% assign zh_posts = site.posts | where: "lang", "zh" %}
-  {% for post in zh_posts limit:3 %}
+  {% for post in zh_posts limit:4 %}
     <div class="latest-post-row">
       <span class="latest-post-row__date">{{ post.date | date: "%Y-%m-%d" }}</span>
       <a class="latest-post-row__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
@@ -66,7 +66,35 @@ author_profile: true
 
 <p><a href="{{ base_path }}/zh/blog/">浏览全部中文文章 &rarr;</a></p>
 
-<h2>代表成果与在审论文</h2>
+<h2>开源项目、专著与在审论文</h2>
+
+<div class="project-grid">
+  <div class="project-card">
+    <div class="project-card__eyebrow">Python · PyTorch · RDT · MoE · MIT</div>
+    <h3 class="project-card__title"><a href="https://github.com/LLMBaize/baize">BaiZe（白泽）</a></h3>
+    <p class="project-card__desc">
+      极简但架构完整的循环深度语言模型（<code>Prelude &rarr; Recurrent &times; T &rarr; Coda</code>），内建 LTI 稳定注入、深度 LoRA、ACT 早停、GQA/MLA（KV Cache 降约 44%）、批量化 MoE、FSDP2 与 SFT/DPO 全流程。
+    </p>
+    <div class="project-card__meta">单消费级 GPU 跑通 · 含 39 项单元测试</div>
+    <div class="project-card__links">
+      <a href="https://github.com/LLMBaize/baize">GitHub 仓库</a>
+      <a href="{{ base_path }}/zh/posts/2026/12/baize-and-baize-harness/">架构解析</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card__eyebrow">Rust · Python · TypeScript · JSON-RPC</div>
+    <h3 class="project-card__title"><a href="https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk">BaiZe Harness</a></h3>
+    <p class="project-card__desc">
+      六层强依赖约束的 Rust 核心 Agent 运行时、stdio/WebSocket 统一网关、由协议自动生成的多语言 SDK（<code>baize-sdk</code>、<code>@baize/sdk</code>、<code>@baize/client</code>）、系统级沙箱隔离及独立的 <code>harnessing</code> 自改进框架。
+    </p>
+    <div class="project-card__meta">CI 强制依赖方向 · Propose–Probe–Compose (R=4k, P=3k)</div>
+    <div class="project-card__links">
+      <a href="https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk">GitHub (phase-one-sdk)</a>
+      <a href="{{ base_path }}/zh/posts/2026/12/baize-and-baize-harness/">架构解析</a>
+    </div>
+  </div>
+</div>
 
 <div class="featured-card">
   <div class="featured-card__eyebrow">开源技术专著 · 2026 年 11 月</div>
@@ -98,8 +126,16 @@ author_profile: true
 
 <div class="news-timeline">
   <div class="news-item">
+    <span class="news-item__date">2026.12</span>
+    <span class="news-item__text">设计并发布 <a href="https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk"><em>BaiZe Harness</em></a> — 严格分层的 Rust Agent 运行时、统一网关与多语言 SDK</span>
+  </div>
+  <div class="news-item">
     <span class="news-item__date">2026.11</span>
     <span class="news-item__text">发布开源 Quarto 技术专著 <a href="https://github.com/zsjtiger/Molecules-and-Algorithms">《分子与算法：AI 药物研发全景（2026）》</a></span>
+  </div>
+  <div class="news-item">
+    <span class="news-item__date">2026.10</span>
+    <span class="news-item__text">发布开源模型 <a href="https://github.com/LLMBaize/baize"><em>BaiZe（白泽）v3</em></a> — 支持 MLA、批量化 MoE、ACT 早停与 FSDP2/DPO</span>
   </div>
   <div class="news-item">
     <span class="news-item__date">2026.09</span>

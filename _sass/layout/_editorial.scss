@@ -982,6 +982,87 @@ mjx-container[display="true"] {
   }
 }
 
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.15rem 0 1.5rem;
+
+  @media screen and (max-width: 680px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--global-border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  box-sizing: border-box;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--global-dark-border-color);
+  }
+
+  &__eyebrow {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--global-base-color);
+    margin-bottom: 0.4rem;
+  }
+
+  &__title {
+    margin: 0 0 0.45rem;
+    font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.28;
+    color: var(--global-text-color);
+
+    a {
+      color: inherit;
+      text-decoration: none !important;
+
+      &:hover {
+        color: var(--global-base-color);
+      }
+    }
+  }
+
+  &__desc {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--global-text-color-light);
+    flex: 1 0 auto;
+  }
+
+  &__meta {
+    margin: 0 0 0.8rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+}
+
 .latest-posts-list {
   display: flex;
   flex-direction: column;
@@ -1580,5 +1661,11 @@ html[lang="zh-CN"] .editorial-hero__lead {
 html[lang="zh-CN"] .page__content p {
   text-align: justify;
   text-justify: inter-ideograph;
+}
+
+html[lang="zh-CN"] .page__content .project-card__desc,
+html[lang="zh-CN"] .page__content .focus-card__desc,
+html[lang="zh-CN"] .page__content .callout p {
+  text-align: left;
 }
 

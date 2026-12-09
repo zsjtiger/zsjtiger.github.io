@@ -147,5 +147,27 @@
     }
   ],
   "teaching": [],
-  "portfolio": []
+  "portfolio": [
+    {
+      "name": "BaiZe Harness",
+      "category": "Open-Source Agent Runtime (Rust / Python / TypeScript)",
+      "date": "2026-12",
+      "url": "https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk",
+      "description": "Six-tier layered Rust-core agent runtime, stdio/WebSocket JSON-RPC gateway, schema-generated Python/TS/Web SDKs, OS sandboxing, and an isolated harnessing improvement layer."
+    },
+    {
+      "name": "分子与算法：AI 药物研发全景（2026） / Molecules & Algorithms",
+      "category": "Open-Source Technical Monograph",
+      "date": "2026-11",
+      "url": "https://zsjtiger.github.io/Molecules-and-Algorithms/",
+      "description": "31-chapter Quarto monograph with 110 custom vector diagrams and 269 citations covering AI drug discovery."
+    },
+    {
+      "name": "BaiZe（白泽）",
+      "category": "Open-Source LLM Architecture (Python / PyTorch)",
+      "date": "2026-10",
+      "url": "https://github.com/LLMBaize/baize",
+      "description": "Minimal, architecturally complete Recurrent-Depth Transformer (RDT) with LTI injection, Depth LoRA, ACT early stopping, GQA/MLA, batched MoE, FSDP2, SFT/DPO, and 39 tests (MIT)."
+    }
+  ]
 }

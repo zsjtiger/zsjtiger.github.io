@@ -110,7 +110,18 @@ author_profile: true
   </div>
 </div>
 
-## 开源技术专著
+## 开源项目与技术专著
+
+<div class="cv-entry">
+  <div class="cv-entry__head">
+    <div><span class="cv-entry__org"><a href="https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk">BaiZe Harness</a></span> <span class="cv-entry__role">— 分层 Rust Agent 运行时、统一网关与改进框架</span></div>
+    <span class="cv-entry__date">2026.12</span>
+  </div>
+  <ul>
+    <li>六层严格单向依赖 Rust Workspace，将引擎核心 <code>core/*</code> 与接口改进层 <code>interfaces/*</code> 解耦，并由 CI 强制检查依赖方向与协议漂移</li>
+    <li>基于 <code>baize gen-schema</code> 驱动 Python（<code>baize-sdk</code>）、TypeScript（<code>@baize/sdk</code>）和 WebSocket 客户端（<code>@baize/client</code>）代码生成，内置进程沙箱与 <code>Propose–Probe–Compose</code> 自改进循环</li>
+  </ul>
+</div>
 
 <div class="cv-entry">
   <div class="cv-entry__head">
@@ -119,6 +130,16 @@ author_profile: true
   </div>
   <ul>
     <li>全书 31 章 7 篇及 3 个附录，110 张自绘矢量插图与 269 条参考文献（<a href="https://github.com/zsjtiger/Molecules-and-Algorithms">GitHub 源码</a>）</li>
+  </ul>
+</div>
+
+<div class="cv-entry">
+  <div class="cv-entry__head">
+    <div><span class="cv-entry__org"><a href="https://github.com/LLMBaize/baize">BaiZe（白泽）</a></span> <span class="cv-entry__role">— 极简循环深度 Transformer（RDT）</span></div>
+    <span class="cv-entry__date">2026.10</span>
+  </div>
+  <ul>
+    <li>基于 PyTorch 的 <code>Prelude &times; P &rarr; 循环 MoE 块 &times; T &rarr; Coda &times; C</code> 架构，包含 LTI 稳定注入、深度 LoRA、ACT 早停、GQA/MLA（减少约 44% KV Cache）、memmap 预训练、FSDP2、SFT/DPO 及 39 项测试（MIT 协议）</li>
   </ul>
 </div>
 

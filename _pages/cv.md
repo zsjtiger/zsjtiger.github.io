@@ -112,7 +112,18 @@ redirect_from:
   </div>
 </div>
 
-## Open-Source Technical Book
+## Open-Source Projects &amp; Technical Book
+
+<div class="cv-entry">
+  <div class="cv-entry__head">
+    <div><span class="cv-entry__org"><a href="https://github.com/LLMBaize/baize-harness/tree/claude/phase-one-sdk">BaiZe Harness</a></span> <span class="cv-entry__role">— Layered Rust Agent Runtime, Gateway &amp; Harnessing SDK</span></div>
+    <span class="cv-entry__date">Dec 2026</span>
+  </div>
+  <ul>
+    <li>Six-tier Rust workspace separating <code>core/*</code> (protocol, event-log, LLM adapters, sandbox, policy, session) from <code>interfaces/*</code> (stdio/WS gateway, multi-language SDKs, CLI, harnessing) with CI-checked dependency DAGs</li>
+    <li>Schema-first JSON-RPC code generation driving Python (<code>baize-sdk</code>), TypeScript (<code>@baize/sdk</code>), and WebSocket (<code>@baize/client</code>) packages, plus an isolated <code>Propose–Probe–Compose</code> self-improvement harness</li>
+  </ul>
+</div>
 
 <div class="cv-entry">
   <div class="cv-entry__head">
@@ -121,6 +132,16 @@ redirect_from:
   </div>
   <ul>
     <li>31 chapters across 7 parts and 3 appendices, 110 custom vector diagrams, and 269 citations covering AI drug discovery (<a href="https://github.com/zsjtiger/Molecules-and-Algorithms">GitHub</a>)</li>
+  </ul>
+</div>
+
+<div class="cv-entry">
+  <div class="cv-entry__head">
+    <div><span class="cv-entry__org"><a href="https://github.com/LLMBaize/baize">BaiZe（白泽）</a></span> <span class="cv-entry__role">— Minimal Recurrent-Depth Transformer (RDT)</span></div>
+    <span class="cv-entry__date">Oct 2026</span>
+  </div>
+  <ul>
+    <li>PyTorch RDT architecture (<code>Prelude &times; P &rarr; Recurrent MoE Block &times; T &rarr; Coda &times; C</code>) with LTI injection, Depth LoRA, ACT early stopping, GQA/MLA (~44% KV cache reduction), memmap pretraining, FSDP2, SFT/DPO, and 39 tests (MIT)</li>
   </ul>
 </div>
 
