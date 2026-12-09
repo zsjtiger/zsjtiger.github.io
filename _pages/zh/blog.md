@@ -12,7 +12,7 @@ author_profile: true
 
 <div class="blog-header">
   <p class="blog-header__desc">
-    围绕两条主线的技术长文与研究笔记：白天在 AWS EKS 上打磨医药多租户 SaaS 与生产级智能体，夜晚推导大模型微调几何、图学习鲁棒性与 AI 制药底层逻辑。
+    围绕两条主线的技术长文与研究笔记：工程上聚焦 AWS EKS 医药多租户 SaaS、Agent 运行时与开源架构，研究上探讨大模型微调几何、图学习鲁棒性与 AI 制药底层逻辑。
   </p>
 
   {% assign all_tags_raw = "" %}

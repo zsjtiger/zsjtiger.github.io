@@ -17,7 +17,7 @@ author_profile: true
     作为 <strong>CrossNow</strong> 创始人兼 CTO，我从零在 AWS EKS 上设计并构建了面向药企商业化的多租户 SaaS 与 MaaS 平台，覆盖 HCP 医生画像、销售效能管理（SFE）以及生产级大模型智能体工作流。此前，我曾在 <strong>Veeva Systems</strong> 担任主任软件工程师近八年，负责 AWS 云原生 CRM 与多租户架构；更早期曾在 <strong>Servier</strong> 与 <strong>Pfizer</strong> 从事 SFE、CRM 与主数据管理（MDM）系统的研发。
   </p>
   <p>
-    工作之外，我专注于大模型参数高效微调的优化几何理论与图 Transformer 的可认证鲁棒性研究，同时在北京理工大学管理与经济学院攻读工程管理硕士（MEM）。
+    在工程实践之外，我专注于大模型参数高效微调的优化几何理论与图 Transformer 的可认证鲁棒性研究，同时在北京理工大学管理与经济学院攻读工程管理硕士（MEM）。
   </p>
   <div class="role-strip">
     <span class="role-item">CrossNow 创始人 &amp; CTO</span>

@@ -12,7 +12,7 @@ author_profile: true
 
 <div class="blog-header">
   <p class="blog-header__desc">
-    Deep-dive engineering notes and research essays across two threads: building multi-tenant pharma SaaS and LLM agent infrastructure by day, and studying fine-tuning geometry, graph robustness, and AI drug discovery by night.
+    Deep-dive engineering notes and research essays across two threads: multi-tenant pharma SaaS, agent runtimes, and open-source systems engineering alongside LLM fine-tuning geometry, graph robustness, and AI drug discovery.
   </p>
 
   {% assign all_tags_raw = "" %}

@@ -20,7 +20,7 @@ redirect_from:
     As Founder &amp; CTO of <strong>CrossNow</strong>, I architected a multi-tenant pharmaceutical commercialization SaaS and MaaS platform from scratch on AWS EKS — spanning HCP profiling, sales force effectiveness (SFE), and production LLM agent workflows. Previously, I spent nearly eight years at <strong>Veeva Systems</strong> as a Principal Software Engineer building cloud CRM systems, following earlier SFE, CRM, and MDM engineering roles at <strong>Servier</strong> and <strong>Pfizer</strong>.
   </p>
   <p>
-    At night, I research optimization geometry in LLM parameter-efficient fine-tuning and certified robustness of Graph Transformers, and I'm an M.Eng. (MEM) candidate at the <strong>School of Management and Economics, Beijing Institute of Technology</strong>.
+    Alongside engineering, my research focuses on optimization geometry in LLM parameter-efficient fine-tuning and certified robustness of Graph Transformers. I am also an M.Eng. (MEM) candidate at the <strong>School of Management and Economics, Beijing Institute of Technology</strong>.
   </p>
   <div class="role-strip">
     <span class="role-item">Founder &amp; CTO · CrossNow</span>
