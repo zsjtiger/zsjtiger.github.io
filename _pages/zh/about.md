@@ -66,7 +66,7 @@ author_profile: true
 
 <p><a href="{{ base_path }}/zh/blog/">浏览全部中文文章 &rarr;</a></p>
 
-<h2>开源项目、专著与在审论文</h2>
+<h2>精选项目、专著与在审论文</h2>
 
 <div class="project-grid">
   <div class="project-card">
@@ -100,6 +100,15 @@ author_profile: true
       <a href="https://zsjtiger.github.io/cross/crossnow/">产品页面</a>
     </div>
   </div>
+  <div class="project-card" id="veeva-china-crm">
+    <div class="project-card__eyebrow">医药 CRM · AWS EKS · Jenkins</div>
+    <h3 class="project-card__title"><a href="https://www.veeva.com/cn/product/veeva-china-ai/">Veeva China CRM Suite</a></h3>
+    <p class="project-card__desc">China CRM Suite 是 Veeva 面向中国生命科学团队的 CRM 平台。在 Veeva Systems 任职期间，我从 0 到 1 设计并搭建了 AWS SaaS 基础设施，涵盖 Amazon EKS 多租户管理、高可用架构和 Jenkins 自动化发布。我也参与了平台基础功能和部分 AI 功能的研发，并协助 QA 开展性能测试。</p>
+    <div class="project-card__links">
+      <a href="https://www.veeva.com/cn/product/veeva-china-ai/">官方产品介绍 &rarr;</a>
+    </div>
+  </div>
+
   <div class="project-card">
     <div class="project-card__eyebrow">问数 · 语义层 · RLAC/CLAC · Rust</div>
     <h3 class="project-card__title"><a href="https://zsjtiger.github.io/cross/governed-ask-data/">受控智能问数（Janus）</a></h3>
