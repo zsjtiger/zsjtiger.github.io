@@ -106,9 +106,12 @@ redirect_from:
   <div class="project-card" id="veeva-china-crm">
     <div class="project-card__eyebrow">Pharma CRM · AWS EKS · Jenkins</div>
     <h3 class="project-card__title"><a href="https://www.veeva.com/cn/product/veeva-china-ai/">Veeva China CRM Suite</a></h3>
-    <p class="project-card__desc">China CRM Suite is Veeva’s CRM platform for life sciences teams in China. At Veeva Systems, I designed and built the AWS SaaS infrastructure from the ground up, including multi-tenant management on Amazon EKS, high availability, and automated releases with Jenkins. I also contributed to foundational platform features and select AI capabilities, and worked with QA on performance testing.</p>
+    <p class="project-card__desc">
+      Veeva’s CRM platform for life sciences teams in China. Built its AWS SaaS infrastructure from the ground up and contributed to core platform features, select AI capabilities, and QA performance testing.
+    </p>
+    <div class="project-card__meta">Amazon EKS multi-tenancy · High availability · Jenkins release automation</div>
     <div class="project-card__links">
-      <a href="https://www.veeva.com/cn/product/veeva-china-ai/">Official product overview &rarr;</a>
+      <a href="https://www.veeva.com/cn/product/veeva-china-ai/">Product Page</a>
     </div>
   </div>
 
