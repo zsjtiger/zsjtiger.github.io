@@ -58,8 +58,9 @@ author_profile: true
     <span class="cv-entry__date">2019.04 – 2024.01</span>
   </div>
   <ul>
-    <li>负责面向全球药企客户的 AWS 云原生 CRM SaaS 平台架构设计与核心研发</li>
-    <li>设计基于 Docker 的多租户治理体系、高可用云平台拓扑与 Jenkins 自动化 CI/CD 发布平台</li>
+    <li>从 0 到 1 设计并搭建 <a href="https://www.veeva.com/cn/product/veeva-china-ai/"><em>China CRM Suite</em></a> 的 AWS SaaS 基础设施，涵盖 Amazon EKS 多租户管理和高可用架构</li>
+    <li>设计基于 Jenkins 的自动化发布平台</li>
+    <li>参与平台基础能力及部分 AI 功能的设计与开发，并协助 QA 开展产品性能测试</li>
   </ul>
 </div>
 

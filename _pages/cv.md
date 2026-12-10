@@ -60,8 +60,9 @@ redirect_from:
     <span class="cv-entry__date">Apr 2019 – Jan 2024</span>
   </div>
   <ul>
-    <li>Designed and built cloud CRM SaaS on AWS for global pharmaceutical clients</li>
-    <li>Architected Docker-based multi-tenant management, high-availability service topologies, and automated Jenkins CI/CD release pipelines</li>
+    <li>Designed and built the AWS SaaS infrastructure for <a href="https://www.veeva.com/cn/product/veeva-china-ai/"><em>China CRM Suite</em></a> from the ground up, including multi-tenant management on Amazon EKS and a high-availability architecture</li>
+    <li>Designed a Jenkins-based platform for automated releases</li>
+    <li>Contributed to the design and development of foundational platform capabilities and select AI features, and worked with QA on performance testing</li>
   </ul>
 </div>
 

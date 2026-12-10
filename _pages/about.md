@@ -299,4 +299,8 @@ redirect_from:
     <span class="news-item__date">Nov 2023</span>
     <span class="news-item__text">Founded CrossNow as Founder &amp; CTO</span>
   </div>
+  <div class="news-item">
+    <span class="news-item__date">2019–2024</span>
+    <span class="news-item__text">Built the AWS infrastructure for <a href="https://www.veeva.com/cn/product/veeva-china-ai/"><em>China CRM Suite</em></a> from the ground up at Veeva Systems with Amazon EKS multi-tenancy, high availability, and Jenkins release automation. Contributed to platform capabilities and select AI features.</span>
+  </div>
 </div>

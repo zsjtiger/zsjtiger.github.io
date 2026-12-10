@@ -38,7 +38,7 @@
       "position": "Principal Software Engineer",
       "startDate": "2019-04",
       "endDate": "2024-01",
-      "summary": "Designed and built CRM SaaS on AWS for pharmaceutical clients; architected Docker-based multi-tenant management and Jenkins CI/CD release automation."
+      "summary": "Designed and built the AWS SaaS infrastructure for China CRM Suite from the ground up, including multi-tenant management on Amazon EKS, high availability, and Jenkins release automation. Contributed to foundational platform capabilities and select AI features, and worked with QA on performance testing."
     },
     {
       "company": "Veeva Systems",

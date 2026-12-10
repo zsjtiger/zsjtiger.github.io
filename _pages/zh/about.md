@@ -299,4 +299,8 @@ author_profile: true
     <span class="news-item__date">2023.11</span>
     <span class="news-item__text">创立 CrossNow 并担任创始人兼 CTO</span>
   </div>
+  <div class="news-item">
+    <span class="news-item__date">2019–2024</span>
+    <span class="news-item__text">在 Veeva Systems 从 0 到 1 搭建 <a href="https://www.veeva.com/cn/product/veeva-china-ai/"><em>China CRM Suite</em></a> 的 AWS 基础设施，涵盖 Amazon EKS 多租户管理、高可用架构和 Jenkins 自动化发布，并参与平台基础能力及部分 AI 功能的研发。</span>
+  </div>
 </div>
